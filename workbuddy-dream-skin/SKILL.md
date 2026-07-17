@@ -19,14 +19,14 @@ description: Install, launch, verify, update, or restore a reversible abstract D
 
 - 保留 WorkBuddy 原生侧栏、场景标签、快捷操作、输入框、模式/模型选择、技能、连接器、工作空间、消息、菜单和窗口控制的真实交互。
 - 首页 hero、装饰和非交互性视觉层必须 `pointer-events: none`；禁止整张截图覆盖应用。
-- 首页使用抽象奶油玫瑰舞台式主题；任务页仅使用低干扰背景和消息/composer 风格，禁止 hero 遮挡内容。
+- 首页使用抽象奶油玫瑰舞台式主题；任务页在右侧使用低透明、轻模糊的抽象背景，消息、代码与 composer 保持不透明可读，禁止 hero 或装饰层遮挡内容。
 - 动态发现 WorkBuddy 随机 CDP 端口，先校验 WorkBuddy user agent 与主 renderer URL，再执行注入。
 - 仅操作本机 loopback endpoint 和 `%LOCALAPPDATA%\WorkBuddyDreamSkin` 中本项目创建的状态文件；不得触碰用户任务、账号、登录态或官方 `app.asar`。
 
 ## Resources
 
 - `assets/abstract-hero.svg`：首页抽象横幅。
-- `assets/abstract-portrait.svg`：横幅缺失时的抽象 fallback。
+- `assets/abstract-portrait.svg`：任务页右侧低干扰背景，以及横幅缺失时的抽象 fallback。
 - `assets/abstract-polaroid.svg`：可选抽象拍立得装饰。
 - `assets/workbuddy-dream-skin.css`：完整视觉层。
 - `assets/renderer-inject.js`：DOM 集成、路由重应用和清理。

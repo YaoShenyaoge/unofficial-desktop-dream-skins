@@ -1,11 +1,11 @@
-((cssText, abstractHeroDataUrl, abstractPolaroidDataUrl) => {
+((cssText, abstractHeroDataUrl, abstractTaskPortraitDataUrl, abstractPolaroidDataUrl) => {
   const STATE_KEY = "__WORKBUDDY_DREAM_SKIN_STATE__";
   const STYLE_ID = "workbuddy-dream-skin-style";
   const HERO_ID = "workbuddy-dream-hero";
   const CHROME_ID = "workbuddy-dream-chrome";
   const ROOT_CLASS = "workbuddy-dream-skin";
-  const VERSION = "1.1.0";
-  const ASSET_VERSION = "abstract-svg-v1";
+  const VERSION = "1.2.0";
+  const ASSET_VERSION = "abstract-svg-v2-task-backdrop";
 
   window.__WORKBUDDY_DREAM_SKIN_DISABLED__ = false;
   const previous = window[STATE_KEY];
@@ -25,9 +25,11 @@
   const reuseAbstractAssets = previous?.assetVersion === ASSET_VERSION;
   if (!reuseAbstractAssets) {
     if (previous?.abstractHeroUrl || previous?.heroUrl) URL.revokeObjectURL(previous.abstractHeroUrl || previous.heroUrl);
+    if (previous?.abstractTaskPortraitUrl) URL.revokeObjectURL(previous.abstractTaskPortraitUrl);
     if (previous?.abstractPolaroidUrl || previous?.polaroidUrl) URL.revokeObjectURL(previous.abstractPolaroidUrl || previous.polaroidUrl);
   }
   const abstractHeroUrl = reuseAbstractAssets ? previous.abstractHeroUrl : makeObjectUrl(abstractHeroDataUrl);
+  const abstractTaskPortraitUrl = reuseAbstractAssets ? previous.abstractTaskPortraitUrl : makeObjectUrl(abstractTaskPortraitDataUrl);
   const abstractPolaroidUrl = reuseAbstractAssets ? previous.abstractPolaroidUrl : makeObjectUrl(abstractPolaroidDataUrl);
 
   const isVisible = (node) => {
@@ -56,12 +58,16 @@
   };
 
   const findMain = () => document.querySelector(".main-content");
+  const findTask = () => {
+    const task = document.querySelector(".main-content--chat");
+    return task && isVisible(task) ? task : null;
+  };
 
   const clearTransientClasses = () => {
     [
       "workbuddy-dream-sidebar", "workbuddy-dream-main", "workbuddy-dream-titlebar",
       "workbuddy-dream-composer", "workbuddy-dream-editable", "workbuddy-dream-workspace",
-      "workbuddy-dream-home", "workbuddy-dream-campaign",
+      "workbuddy-dream-home", "workbuddy-dream-task", "workbuddy-dream-campaign",
     ].forEach((className) => document.querySelectorAll(`.${className}`).forEach((node) => node.classList.remove(className)));
   };
 
@@ -115,6 +121,7 @@
 
     root.classList.add(ROOT_CLASS);
     root.style.setProperty("--wb-dream-abstract-hero", `url("${abstractHeroUrl}")`);
+    root.style.setProperty("--wb-dream-abstract-task-portrait", `url("${abstractTaskPortraitUrl}")`);
     root.style.setProperty("--wb-dream-abstract-polaroid", `url("${abstractPolaroidUrl}")`);
 
     let style = document.getElementById(STYLE_ID);
@@ -130,7 +137,9 @@
 
     clearTransientClasses();
     document.querySelector(".conversation-sidebar")?.classList.add("workbuddy-dream-sidebar");
-    findMain()?.classList.add("workbuddy-dream-main");
+    const task = findTask();
+    const main = task || findMain();
+    main?.classList.add("workbuddy-dream-main");
     document.getElementById("workbuddy-menubar-container")?.classList.add("workbuddy-dream-titlebar");
 
     const editable = findEditable();
@@ -140,7 +149,8 @@
     findCampaign()?.classList.add("workbuddy-dream-campaign");
 
     const homeContext = findHome();
-    findMain()?.classList.toggle("workbuddy-dream-home", Boolean(homeContext));
+    main?.classList.toggle("workbuddy-dream-home", Boolean(homeContext));
+    main?.classList.toggle("workbuddy-dream-task", Boolean(task));
     ensureChrome(Boolean(homeContext));
     if (!homeContext) {
       document.getElementById(HERO_ID)?.remove();
@@ -153,6 +163,7 @@
     window.__WORKBUDDY_DREAM_SKIN_DISABLED__ = true;
     document.documentElement?.classList.remove(ROOT_CLASS);
     document.documentElement?.style.removeProperty("--wb-dream-abstract-hero");
+    document.documentElement?.style.removeProperty("--wb-dream-abstract-task-portrait");
     document.documentElement?.style.removeProperty("--wb-dream-abstract-polaroid");
     document.documentElement?.style.removeProperty("--wb-dream-hero");
     document.documentElement?.style.removeProperty("--wb-dream-polaroid");
@@ -165,6 +176,7 @@
     if (state?.timer) clearInterval(state.timer);
     if (state?.scheduler?.timeout) clearTimeout(state.scheduler.timeout);
     if (state?.abstractHeroUrl) URL.revokeObjectURL(state.abstractHeroUrl);
+    if (state?.abstractTaskPortraitUrl) URL.revokeObjectURL(state.abstractTaskPortraitUrl);
     if (state?.abstractPolaroidUrl) URL.revokeObjectURL(state.abstractPolaroidUrl);
     delete window[STATE_KEY];
     return true;
@@ -188,10 +200,11 @@
     timer,
     scheduler,
     abstractHeroUrl,
+    abstractTaskPortraitUrl,
     abstractPolaroidUrl,
     assetVersion: ASSET_VERSION,
     version: VERSION,
   };
   ensure();
   return { installed: true, version: VERSION };
-})(__WORKBUDDY_CSS_JSON__, __WORKBUDDY_ABSTRACT_HERO_JSON__, __WORKBUDDY_ABSTRACT_POLAROID_JSON__)
+})(__WORKBUDDY_CSS_JSON__, __WORKBUDDY_ABSTRACT_HERO_JSON__, __WORKBUDDY_ABSTRACT_TASK_PORTRAIT_JSON__, __WORKBUDDY_ABSTRACT_POLAROID_JSON__)

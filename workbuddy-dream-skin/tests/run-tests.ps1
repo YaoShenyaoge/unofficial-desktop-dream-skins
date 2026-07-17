@@ -23,12 +23,12 @@ foreach ($relative in $requiredFiles) {
 }
 
 $template = Get-Content -LiteralPath (Join-Path $Root 'assets\renderer-inject.js') -Raw
-foreach ($placeholder in '__WORKBUDDY_CSS_JSON__','__WORKBUDDY_ABSTRACT_HERO_JSON__','__WORKBUDDY_ABSTRACT_POLAROID_JSON__') {
+foreach ($placeholder in '__WORKBUDDY_CSS_JSON__','__WORKBUDDY_ABSTRACT_HERO_JSON__','__WORKBUDDY_ABSTRACT_TASK_PORTRAIT_JSON__','__WORKBUDDY_ABSTRACT_POLAROID_JSON__') {
   if (-not $template.Contains($placeholder)) { throw "Renderer template placeholder missing: $placeholder" }
 }
 
 $css = Get-Content -LiteralPath (Join-Path $Root 'assets\workbuddy-dream-skin.css') -Raw
-foreach ($requiredCss in '#workbuddy-dream-hero','pointer-events:none','--wb-dream-abstract-hero') {
+foreach ($requiredCss in '#workbuddy-dream-hero','pointer-events:none','--wb-dream-abstract-hero','--wb-dream-abstract-task-portrait','main-content--chat.workbuddy-dream-task::before','_assistantMessageContent_','_codeBlock_','workbuddy-dream-composer') {
   if (-not $css.Contains($requiredCss)) { throw "Required neutral-theme CSS is missing: $requiredCss" }
 }
 

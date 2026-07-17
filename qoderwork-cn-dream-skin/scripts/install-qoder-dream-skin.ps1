@@ -69,7 +69,7 @@ if (-not $NoShortcuts) {
     $shortcut.Save()
   }
 
-  $restore = $shell.CreateShortcut((Join-Path $desktop 'QoderWork CN Dream Skin - Restore.lnk'))
+$restore = $shell.CreateShortcut((Join-Path $desktop 'Restore - QoderWork CN Dream Skin.lnk'))
   $restore.TargetPath = $powershell
   $restore.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$restoreScript`""
   $restore.WorkingDirectory = $InstallRoot

@@ -1,11 +1,12 @@
-((cssText, heroArtDataUrl, accentArtDataUrl) => {
+((cssText, heroArtDataUrl, taskArtDataUrl, accentArtDataUrl) => {
   const STATE_KEY = "__QODERWORK_CN_DREAM_SKIN_STATE__";
   const STYLE_ID = "qoderwork-cn-dream-skin-style";
   const HERO_ID = "qoderwork-cn-dream-hero";
   const CARDS_ID = "qoderwork-cn-dream-cards";
   const CHROME_ID = "qoderwork-cn-dream-chrome";
+  const TASK_BACKDROP_ID = "qoderwork-cn-dream-task-backdrop";
   const ROOT_CLASS = "qoderwork-cn-dream-skin";
-  const VERSION = "3.0.0";
+  const VERSION = "3.1.0";
 
   window.__QODERWORK_CN_DREAM_SKIN_DISABLED__ = false;
   const previous = window[STATE_KEY];
@@ -22,6 +23,7 @@
     return URL.createObjectURL(new Blob([bytes], { type: mime }));
   };
   const heroArtUrl = previous?.heroArtUrl || makeObjectUrl(heroArtDataUrl);
+  const taskArtUrl = previous?.taskArtUrl || makeObjectUrl(taskArtDataUrl);
   const accentArtUrl = previous?.accentArtUrl || makeObjectUrl(accentArtDataUrl);
 
   const isVisible = (node) => {
@@ -83,6 +85,29 @@
     chrome.classList.toggle("qoder-dream-home-mode", Boolean(homePresent));
   };
 
+  const ensureTaskBackdrop = (main, taskPresent) => {
+    const backdrop = document.getElementById(TASK_BACKDROP_ID);
+    if (!main || !taskPresent) {
+      backdrop?.remove();
+      document.querySelectorAll(".qoder-dream-task-surface")
+        .forEach((node) => node.classList.remove("qoder-dream-task-surface"));
+      return null;
+    }
+
+    document.querySelectorAll(".qoder-dream-task-surface")
+      .forEach((node) => { if (node !== main) node.classList.remove("qoder-dream-task-surface"); });
+    main.classList.add("qoder-dream-task-surface");
+
+    let taskBackdrop = backdrop;
+    if (!taskBackdrop) {
+      taskBackdrop = document.createElement("div");
+      taskBackdrop.id = TASK_BACKDROP_ID;
+      taskBackdrop.setAttribute("aria-hidden", "true");
+    }
+    if (taskBackdrop.parentElement !== main) main.prepend(taskBackdrop);
+    return taskBackdrop;
+  };
+
   const ensure = () => {
     if (window.__QODERWORK_CN_DREAM_SKIN_DISABLED__) return;
     const root = document.documentElement;
@@ -90,6 +115,7 @@
 
     root.classList.add(ROOT_CLASS);
     root.style.setProperty("--qoder-dream-hero-art", `url("${heroArtUrl}")`);
+    root.style.setProperty("--qoder-dream-task-art", `url("${taskArtUrl}")`);
     root.style.setProperty("--qoder-dream-accent-art", `url("${accentArtUrl}")`);
 
     let style = document.getElementById(STYLE_ID);
@@ -129,7 +155,11 @@
     }
 
     const homeContext = findHome();
-    document.querySelector(".qoder-dream-main")?.classList.toggle("qoder-dream-home-surface", Boolean(homeContext));
+    const mainSurface = document.querySelector(".qoder-dream-main");
+    mainSurface?.classList.toggle("qoder-dream-home-surface", Boolean(homeContext));
+    const visibleComposer = findComposer(editable);
+    const taskPresent = Boolean(!homeContext && mainSurface && (isVisible(editable) || isVisible(visibleComposer)));
+    ensureTaskBackdrop(mainSurface, taskPresent);
     ensureChrome(Boolean(homeContext));
 
     if (!homeContext) {
@@ -176,19 +206,22 @@
     window.__QODERWORK_CN_DREAM_SKIN_DISABLED__ = true;
     document.documentElement?.classList.remove(ROOT_CLASS);
     document.documentElement?.style.removeProperty("--qoder-dream-hero-art");
+    document.documentElement?.style.removeProperty("--qoder-dream-task-art");
     document.documentElement?.style.removeProperty("--qoder-dream-accent-art");
     document.getElementById(STYLE_ID)?.remove();
     document.getElementById(HERO_ID)?.remove();
     document.getElementById(CARDS_ID)?.remove();
     document.getElementById(CHROME_ID)?.remove();
+    document.getElementById(TASK_BACKDROP_ID)?.remove();
     clearTransientClasses();
-    document.querySelectorAll(".qoder-dream-sidebar,.qoder-dream-main,.qoder-dream-titlebar")
-      .forEach((node) => node.classList.remove("qoder-dream-sidebar","qoder-dream-main","qoder-dream-titlebar"));
+    document.querySelectorAll(".qoder-dream-sidebar,.qoder-dream-main,.qoder-dream-titlebar,.qoder-dream-task-surface")
+      .forEach((node) => node.classList.remove("qoder-dream-sidebar","qoder-dream-main","qoder-dream-titlebar","qoder-dream-task-surface"));
     const state = window[STATE_KEY];
     state?.observer?.disconnect();
     if (state?.timer) clearInterval(state.timer);
     if (state?.scheduler?.timeout) clearTimeout(state.scheduler.timeout);
     if (state?.heroArtUrl) URL.revokeObjectURL(state.heroArtUrl);
+    if (state?.taskArtUrl) URL.revokeObjectURL(state.taskArtUrl);
     if (state?.accentArtUrl) URL.revokeObjectURL(state.accentArtUrl);
     delete window[STATE_KEY];
     return true;
@@ -205,7 +238,7 @@
   const observer = new MutationObserver(scheduleEnsure);
   observer.observe(document.documentElement, { childList: true, subtree: true });
   const timer = setInterval(ensure, 5000);
-  window[STATE_KEY] = { ensure, cleanup, observer, timer, scheduler, heroArtUrl, accentArtUrl, version: VERSION };
+  window[STATE_KEY] = { ensure, cleanup, observer, timer, scheduler, heroArtUrl, taskArtUrl, accentArtUrl, version: VERSION };
   ensure();
   return { installed: true, version: VERSION };
-})(__QODER_CSS_JSON__, __QODER_HERO_ART_JSON__, __QODER_ACCENT_ART_JSON__)
+})(__QODER_CSS_JSON__, __QODER_HERO_ART_JSON__, __QODER_TASK_ART_JSON__, __QODER_ACCENT_ART_JSON__)

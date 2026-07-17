@@ -195,15 +195,17 @@ async function loadPayload() {
     if (!/^\s*<svg\b/i.test(svg)) throw new Error(`Theme asset is not an SVG: ${assetPath}`);
     return `data:image/svg+xml;base64,${Buffer.from(svg, "utf8").toString("base64")}`;
   };
-  const [css, template, abstractHeroDataUrl, abstractPolaroidDataUrl] = await Promise.all([
+  const [css, template, abstractHeroDataUrl, abstractTaskPortraitDataUrl, abstractPolaroidDataUrl] = await Promise.all([
     fs.readFile(path.join(root, "assets", "workbuddy-dream-skin.css"), "utf8"),
     fs.readFile(path.join(root, "assets", "renderer-inject.js"), "utf8"),
     toSvgDataUrl(heroAssetPath),
+    toSvgDataUrl(portraitPath),
     toSvgDataUrl(polaroidPath),
   ]);
   return template
     .replace("__WORKBUDDY_CSS_JSON__", JSON.stringify(css))
     .replace("__WORKBUDDY_ABSTRACT_HERO_JSON__", JSON.stringify(abstractHeroDataUrl))
+    .replace("__WORKBUDDY_ABSTRACT_TASK_PORTRAIT_JSON__", JSON.stringify(abstractTaskPortraitDataUrl))
     .replace("__WORKBUDDY_ABSTRACT_POLAROID_JSON__", JSON.stringify(abstractPolaroidDataUrl));
 }
 
@@ -218,6 +220,7 @@ async function removeFromSession(session) {
     if (state?.cleanup) return state.cleanup();
     document.documentElement?.classList.remove('workbuddy-dream-skin');
     document.documentElement?.style.removeProperty('--wb-dream-abstract-hero');
+    document.documentElement?.style.removeProperty('--wb-dream-abstract-task-portrait');
     document.documentElement?.style.removeProperty('--wb-dream-abstract-polaroid');
     document.documentElement?.style.removeProperty('--wb-dream-hero');
     document.documentElement?.style.removeProperty('--wb-dream-polaroid');
@@ -241,15 +244,17 @@ async function verifySession(session) {
       const style = getComputedStyle(node);
       return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
     };
-    const main = document.querySelector('.main-content');
+    const taskMain = document.querySelector('.main-content--chat');
+    const taskPresent = Boolean(taskMain && visible(taskMain));
+    const main = taskPresent ? taskMain : document.querySelector('.main-content');
     const homePresent = Boolean(document.querySelector('.main-content--welcome'));
-    const taskPresent = Boolean(document.querySelector('.main-content--chat'));
     const editable = [...document.querySelectorAll('[role="textbox"], [contenteditable="true"]')]
       .find((node) => visible(node) && String(node.className).includes('editable'));
     const composer = document.querySelector('.wb-home-composer') || editable?.closest('section') || editable?.parentElement?.parentElement;
     const workspace = document.querySelector('.dropdown-selector__trigger');
     const hero = document.getElementById('workbuddy-dream-hero');
     const chrome = document.getElementById('workbuddy-dream-chrome');
+    const taskBackdrop = taskPresent && main ? getComputedStyle(main, '::before') : null;
     const result = {
       installed: document.documentElement.classList.contains('workbuddy-dream-skin'),
       version: window.__WORKBUDDY_DREAM_SKIN_STATE__?.version || null,
@@ -258,6 +263,8 @@ async function verifySession(session) {
       taskPresent,
       hero: box(hero),
       heroPointerEvents: hero ? getComputedStyle(hero).pointerEvents : null,
+      taskBackdropPointerEvents: taskBackdrop?.pointerEvents || null,
+      taskBackdropImage: taskBackdrop?.backgroundImage || null,
       sceneCards: document.querySelectorAll('.wb-scene-tabs__pill').length,
       quickActions: document.querySelectorAll('.quick-actions__item').length,
       chromePresent: Boolean(chrome),
@@ -276,7 +283,7 @@ async function verifySession(session) {
       Boolean(result.composer) && Boolean(result.editable) && !result.documentOverflow.x &&
       (!result.homePresent || (Boolean(result.hero) && result.heroPointerEvents === 'none' &&
         result.sceneCards >= 3 && result.quickActions >= 4 && Boolean(result.workspace) && result.workspaceNativeButton)) &&
-      (!result.taskPresent || !result.hero);
+      (!result.taskPresent || (!result.hero && result.taskBackdropPointerEvents === 'none' && result.taskBackdropImage !== 'none'));
     return result;
   })()`);
 }

@@ -9,6 +9,7 @@
   --wb-line: rgba(198, 93, 118, 0.24);
   --wb-shadow: 0 16px 40px rgba(121, 56, 73, 0.14);
   --wb-dream-abstract-hero: none;
+  --wb-dream-abstract-task-portrait: none;
   --wb-dream-abstract-polaroid: none;
   color-scheme: light;
 }
@@ -421,6 +422,85 @@ html.workbuddy-dream-skin body.cb-light {
   color: #784552 !important;
 }
 
+/* Task pages use a negative local stacking layer, so the artwork can never
+   intercept native controls. Message, code, and composer surfaces stay opaque. */
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: -2%;
+  bottom: 0;
+  width: min(58vw, 760px);
+  pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(255, 251, 249, 0.98) 0%, rgba(255, 248, 247, 0.84) 25%, rgba(255, 244, 245, 0.32) 57%, rgba(255, 241, 243, 0.03) 100%), var(--wb-dream-abstract-task-portrait);
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: cover, auto 105%;
+  opacity: 0.52;
+  filter: blur(0.7px) saturate(0.92);
+  transform: translateX(2%) scale(1.025);
+  transform-origin: right center;
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_assistantMessageContent_"],
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_assistantMessage_"] {
+  position: relative !important;
+  z-index: 1;
+  background: rgba(255, 253, 251, 0.95) !important;
+  border: 1px solid rgba(202, 97, 119, 0.16) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 9px 22px rgba(121, 56, 73, 0.07) !important;
+  backdrop-filter: blur(14px);
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_userMessageBubble_"] {
+  position: relative !important;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(248, 222, 229, 0.98), rgba(242, 197, 210, 0.98)) !important;
+  backdrop-filter: blur(14px);
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task pre,
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_codeBlock_"],
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_code-block_"] {
+  position: relative !important;
+  z-index: 1;
+  background: rgba(61, 42, 49, 0.96) !important;
+  color: #fff8f6 !important;
+  border: 1px solid rgba(255, 222, 229, 0.28) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 10px 24px rgba(68, 37, 47, 0.18) !important;
+  backdrop-filter: blur(16px);
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task pre code {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_toolCall_"],
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task [class*="_toolResult_"] {
+  position: relative !important;
+  z-index: 1;
+  background: rgba(255, 253, 251, 0.94) !important;
+  border-color: rgba(202, 97, 119, 0.2) !important;
+  backdrop-filter: blur(14px);
+}
+
+.workbuddy-dream-skin .main-content--chat.workbuddy-dream-task .workbuddy-dream-composer {
+  position: relative !important;
+  z-index: 1;
+  background: rgba(255, 253, 251, 0.97) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 34px rgba(144, 59, 81, 0.14), inset 0 0 0 2px rgba(255, 255, 255, 0.82) !important;
+}
+
 #workbuddy-dream-chrome {
   position: fixed;
   inset: 0;
@@ -482,6 +562,14 @@ html.workbuddy-dream-skin body.cb-light {
 
   .workbuddy-dream-home-mode .workbuddy-dream-polaroid {
     display: none;
+  }
+
+  .workbuddy-dream-skin .main-content--chat.workbuddy-dream-task::before {
+    right: -18%;
+    width: 92vw;
+    opacity: 0.4;
+    background-position: center, right center;
+    background-size: cover, auto 94%;
   }
 }
 

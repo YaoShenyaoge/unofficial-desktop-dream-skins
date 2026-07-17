@@ -78,7 +78,7 @@ if (-not $NoShortcuts) {
     $shortcut.Save()
   }
 
-  $restore = $shell.CreateShortcut((Join-Path $desktop 'WorkBuddy Dream Skin - Restore.lnk'))
+$restore = $shell.CreateShortcut((Join-Path $desktop 'Restore - WorkBuddy Dream Skin.lnk'))
   $restore.TargetPath = $powershell
   $restore.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$restoreScript`""
   $restore.WorkingDirectory = $InstallRoot

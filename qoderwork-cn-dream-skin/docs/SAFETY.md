@@ -14,7 +14,7 @@
 
 ## 素材政策
 
-`assets/abstract-hero.svg` 与 `assets/abstract-accent.svg` 是本仓库的原创几何图形，仅由 SVG 形状、渐变和滤镜组成；不嵌入外部图片、字体、网络地址或人物肖像。若替换素材，请只使用你拥有再分发权的内容，并保留 SVG 格式或同步更新 `scripts/injector.mjs` 的 MIME 类型处理。
+`assets/abstract-hero.svg`、`assets/abstract-task.svg` 与 `assets/abstract-accent.svg` 是本仓库的原创几何图形，仅由 SVG 形状、渐变和滤镜组成；不嵌入外部图片、字体、网络地址或人物肖像。任务页水印位于原生内容下方，且使用 `pointer-events: none`；若替换素材，请只使用你拥有再分发权的内容，并保留 SVG 格式或同步更新 `scripts/injector.mjs` 的 MIME 类型处理。
 
 ## 自定义配置目录
 

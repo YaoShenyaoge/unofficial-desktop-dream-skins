@@ -207,17 +207,19 @@ async function loadPayload() {
     if (!/<svg[\s>]/i.test(svg)) throw new Error(`Theme asset is not an SVG: ${assetPath}`);
     return `data:image/svg+xml;base64,${Buffer.from(svg, "utf8").toString("base64")}`;
   };
-  const [css, template, heroArtDataUrl, accentArtDataUrl] = await Promise.all([
+  const [css, template, heroArtDataUrl, taskArtDataUrl, accentArtDataUrl] = await Promise.all([
     fs.readFile(path.join(root, "assets", "qoder-dream-skin.css"), "utf8"),
     fs.readFile(path.join(root, "assets", "renderer-inject.js"), "utf8"),
     loadSvgDataUrl("abstract-hero.svg"),
+    loadSvgDataUrl("abstract-task.svg"),
     loadSvgDataUrl("abstract-accent.svg"),
   ]);
   const payload = template
     .replace("__QODER_CSS_JSON__", JSON.stringify(css))
     .replace("__QODER_HERO_ART_JSON__", JSON.stringify(heroArtDataUrl))
+    .replace("__QODER_TASK_ART_JSON__", JSON.stringify(taskArtDataUrl))
     .replace("__QODER_ACCENT_ART_JSON__", JSON.stringify(accentArtDataUrl));
-  if (/__QODER_(?:CSS|HERO_ART|ACCENT_ART)_JSON__/.test(payload)) {
+  if (/__QODER_(?:CSS|HERO_ART|TASK_ART|ACCENT_ART)_JSON__/.test(payload)) {
     throw new Error("Renderer template placeholders were not replaced.");
   }
   return payload;
@@ -235,10 +237,12 @@ async function removeFromSession(session) {
     document.documentElement?.classList.remove('qoderwork-cn-dream-skin');
     document.documentElement?.style.removeProperty('--qoder-dream-art');
     document.documentElement?.style.removeProperty('--qoder-dream-hero-art');
+    document.documentElement?.style.removeProperty('--qoder-dream-task-art');
     document.getElementById('qoderwork-cn-dream-skin-style')?.remove();
     document.getElementById('qoderwork-cn-dream-hero')?.remove();
     document.getElementById('qoderwork-cn-dream-cards')?.remove();
     document.getElementById('qoderwork-cn-dream-chrome')?.remove();
+    document.getElementById('qoderwork-cn-dream-task-backdrop')?.remove();
     document.documentElement?.style.removeProperty('--qoder-dream-polaroid-art');
     document.documentElement?.style.removeProperty('--qoder-dream-accent-art');
     return true;
@@ -252,15 +256,24 @@ async function verifySession(session) {
       const rect = node.getBoundingClientRect();
       return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width), height: Math.round(rect.height) };
     };
+    const visible = (node) => {
+      if (!node) return false;
+      const rect = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
+    };
     const hero = document.getElementById('qoderwork-cn-dream-hero');
     const cards = document.getElementById('qoderwork-cn-dream-cards');
     const chrome = document.getElementById('qoderwork-cn-dream-chrome');
     const accentCard = chrome?.querySelector('.qoder-dream-accent-card');
+    const taskBackdrop = document.getElementById('qoderwork-cn-dream-task-backdrop');
     const heading = [...document.querySelectorAll('h1.welcome-title')].find((node) => node.textContent?.includes('不止聊天'));
     const homePresent = Boolean(heading);
     const workdir = document.querySelector('[aria-label="选择工作目录"]');
     const editable = document.querySelector('.chat-input-editor-text[contenteditable="true"]');
     const composer = document.querySelector('.chat-input-primary-glow') || editable?.closest('.bg-bg-base.border');
+    const mainSurface = document.querySelector('.agents-parchment-paper-surface');
+    const taskPresent = Boolean(!homePresent && mainSurface && (visible(editable) || visible(composer)));
     const result = {
       installed: document.documentElement.classList.contains('qoderwork-cn-dream-skin'),
       version: window.__QODERWORK_CN_DREAM_SKIN_STATE__?.version || null,
@@ -273,11 +286,16 @@ async function verifySession(session) {
       chromePointerEvents: chrome ? getComputedStyle(chrome).pointerEvents : null,
       accentCard: box(accentCard),
       sidebar: box(document.querySelector('.agents-sidebar')),
-      mainSurface: box(document.querySelector('.agents-parchment-paper-surface')),
+      mainSurface: box(mainSurface),
       composer: box(composer),
       editable: box(editable),
       workdir: box(workdir),
       workdirNativeButton: Boolean(workdir?.matches('button')),
+      taskPresent,
+      taskBackdrop: box(taskBackdrop),
+      taskBackdropPointerEvents: taskBackdrop ? getComputedStyle(taskBackdrop).pointerEvents : null,
+      taskBackdropParentIsMain: Boolean(taskBackdrop && taskBackdrop.parentElement === mainSurface),
+      taskSurfaceClass: Boolean(mainSurface?.classList.contains('qoder-dream-task-surface')),
       viewport: { width: innerWidth, height: innerHeight },
       documentOverflow: {
         x: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -290,6 +308,9 @@ async function verifySession(session) {
         Boolean(result.hero) && result.heroPointerEvents === 'none' &&
         result.cards === 4 && result.chromePresent && result.chromePointerEvents === 'none' && Boolean(result.accentCard) &&
         Boolean(result.workdir) && result.workdirNativeButton
+      )) && (!result.taskPresent || (
+        Boolean(result.taskBackdrop) && result.taskBackdropPointerEvents === 'none' &&
+        result.taskBackdropParentIsMain && result.taskSurfaceClass
       ));
     return result;
   })()`);

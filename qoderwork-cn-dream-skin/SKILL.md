@@ -20,12 +20,13 @@ description: Install, launch, verify, update, or restore a reversible abstract D
 - 保留官方签名、`resources/app.asar`、用户任务、工作目录、登录、连接器、技能和设置。
 - 仅使用本仓库的原创抽象 SVG 素材；不要添加无再分发权的人物、节目、截图或第三方图片。
 - 输入框、模型选择、发送按钮、工作目录、侧栏、任务列表、菜单和窗口按钮必须保持原生可点击。
-- 装饰层必须使用 `pointer-events: none`。
+- 装饰层（包括任务页右侧低透明度、柔焦 SVG 水印）必须使用 `pointer-events: none`，且消息、代码和输入区必须保持清晰可读。
 - 从 `DevToolsActivePort` 动态发现端点；自定义配置目录时使用 `--data-dir`，不要写死用户或机器路径。
 
 ## Resources
 
 - `assets/abstract-hero.svg`：首页横幅的原创抽象图形。
+- `assets/abstract-task.svg`：任务页右侧低干扰水印的原创抽象图形。
 - `assets/abstract-accent.svg`：右下角装饰卡的原创抽象图形。
 - `assets/qoder-dream-skin.css`：完整视觉层。
 - `assets/renderer-inject.js`：DOM 集成与清理。
