@@ -1,0 +1,29 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Runtime state and local CDP artifacts
+DevToolsActivePort
+state.json
+*.log
+watch-*.log
+
+# Personal/local verification output
+screenshots/
+captures/
+artwork/private/
+local-assets/
+*.user.ps1
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.playwright-cli/

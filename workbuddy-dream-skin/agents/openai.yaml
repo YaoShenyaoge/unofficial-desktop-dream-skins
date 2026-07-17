@@ -1,0 +1,4 @@
+interface:
+  display_name: "WorkBuddy Dream Skin"
+  short_description: "Reversible abstract theme for WorkBuddy"
+  default_prompt: "Use $workbuddy-dream-skin to install, launch, verify, or restore the reversible WorkBuddy abstract theme."

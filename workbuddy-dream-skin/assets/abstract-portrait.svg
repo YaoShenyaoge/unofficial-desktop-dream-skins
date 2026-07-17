@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract rose portrait panel</title>
+  <desc id="desc">A self-contained vertical abstract panel of layered circles and flowing lines.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffaf7"/>
+      <stop offset="0.5" stop-color="#f4cbd5"/>
+      <stop offset="1" stop-color="#b54b68"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fffdfb" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#fffdfb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 31.5H32M31.5 0V32" stroke="#fff9f7" stroke-opacity="0.25"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="1200" fill="url(#bg)"/>
+  <circle cx="486" cy="326" r="398" fill="url(#halo)"/>
+  <path d="M-35 814C157 633 312 646 459 810c149 166 288 161 536-44V1200H-35Z" fill="#8e3552" fill-opacity="0.35"/>
+  <path d="M80 474c168-120 357-121 565-4 83 47 159 43 230-13" fill="none" stroke="#fff9f7" stroke-opacity="0.74" stroke-width="18" stroke-linecap="round"/>
+  <path d="M111 525c174-101 354-92 540 28 84 54 155 64 214 31" fill="none" stroke="#a53d5c" stroke-opacity="0.52" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="242" cy="244" r="77" fill="#f6aebf" fill-opacity="0.66"/>
+  <circle cx="729" cy="696" r="142" fill="#fff8f5" fill-opacity="0.39"/>
+  <rect width="960" height="1200" fill="url(#grid)"/>
+</svg>

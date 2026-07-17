@@ -1,0 +1,4 @@
+interface:
+  display_name: "QoderWork CN Abstract Dream Skin"
+  short_description: "Apply and safely restore a reversible QoderWork CN visual theme"
+  default_prompt: "Use $qoderwork-cn-dream-skin to install, apply, verify, update, or restore the reversible QoderWork CN abstract visual theme without modifying official files."

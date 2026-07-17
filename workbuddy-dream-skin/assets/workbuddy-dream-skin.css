@@ -1,0 +1,501 @@
+:root.workbuddy-dream-skin {
+  --wb-ink: #472f38;
+  --wb-muted: #9a6875;
+  --wb-rose: #c65d76;
+  --wb-rose-dark: #9b3955;
+  --wb-blush: #f8dce2;
+  --wb-cream: #fff8f5;
+  --wb-paper: #fffdfb;
+  --wb-line: rgba(198, 93, 118, 0.24);
+  --wb-shadow: 0 16px 40px rgba(121, 56, 73, 0.14);
+  --wb-dream-abstract-hero: none;
+  --wb-dream-abstract-polaroid: none;
+  color-scheme: light;
+}
+
+:root.workbuddy-dream-skin,
+html.workbuddy-dream-skin body,
+html.workbuddy-dream-skin body.light,
+html.workbuddy-dream-skin body.cb-light {
+  background: linear-gradient(135deg, #fff9f7 0%, #fff2f3 55%, #f8e2e8 100%) !important;
+  color: var(--wb-ink) !important;
+  font-family: "Microsoft YaHei UI", "PingFang SC", Arial, sans-serif !important;
+}
+
+.workbuddy-dream-skin #workbuddy-menubar-container {
+  height: 30px !important;
+  background: rgba(255, 249, 247, 0.94) !important;
+  color: #874b5b !important;
+  border-bottom: 1px solid var(--wb-line) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.workbuddy-dream-skin #workbuddy-menubar-container *,
+.workbuddy-dream-skin .workbuddy-window-control-button {
+  color: #874b5b !important;
+}
+
+.workbuddy-dream-skin .workbuddy-window-control-button {
+  border-radius: 0 !important;
+  transition: background 0.18s ease, color 0.18s ease !important;
+}
+
+.workbuddy-dream-skin .workbuddy-window-control-button:hover {
+  background: #f7dce3 !important;
+  color: #7f3348 !important;
+}
+
+.workbuddy-dream-skin .workbuddy-window-control-button.close:hover {
+  background: #ce6177 !important;
+  color: #fff !important;
+}
+
+.workbuddy-dream-skin .conversation-sidebar {
+  background: linear-gradient(180deg, #fff9f7 0%, #fdf0f1 58%, #f8e8ec 100%) !important;
+  border-right: 1px solid var(--wb-line) !important;
+  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.78) !important;
+  color: var(--wb-ink) !important;
+}
+
+.workbuddy-dream-skin .conversation-list-logo-row {
+  position: relative !important;
+  height: 58px !important;
+}
+
+.workbuddy-dream-skin .conversation-list-logo {
+  opacity: 0 !important;
+}
+
+.workbuddy-dream-skin .conversation-list-logo-row::before {
+  content: "Buddy ✦";
+  position: absolute;
+  left: 24px;
+  top: 12px;
+  color: #a64860;
+  font: 700 19px/22px Georgia, "Times New Roman", serif;
+  letter-spacing: -0.45px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.workbuddy-dream-skin .conversation-list-logo-row::after {
+  content: "REVERSIBLE · DREAM SKIN";
+  position: absolute;
+  left: 24px;
+  top: 36px;
+  color: #c38090;
+  font: 700 8px/11px "Microsoft YaHei UI", sans-serif;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.workbuddy-dream-skin .conversation-list-tab-button,
+.workbuddy-dream-skin .conversation-agent-card {
+  color: #7c4d59 !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+.workbuddy-dream-skin .conversation-list-tab-button:hover,
+.workbuddy-dream-skin .conversation-agent-card:hover {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: var(--wb-line) !important;
+  color: #a8455d !important;
+}
+
+.workbuddy-dream-skin .conversation-list-tab-button:hover {
+  transform: translateX(2px);
+}
+
+.workbuddy-dream-skin .conversation-list-tab-button.active,
+.workbuddy-dream-skin .conversation-list-tab-button[aria-selected="true"],
+.workbuddy-dream-skin .conversation-agent-card[class*="selected"] {
+  background: linear-gradient(90deg, #f8e0e5, #f4d0d9) !important;
+  border-color: rgba(201, 97, 119, 0.24) !important;
+  color: #8e3c52 !important;
+  box-shadow: 0 5px 14px rgba(156, 65, 86, 0.1) !important;
+}
+
+.workbuddy-dream-skin .conversation-list-search-button,
+.workbuddy-dream-skin .task-filter-trigger,
+.workbuddy-dream-skin .conversation-list-topbar button,
+.workbuddy-dream-skin .growth-plan-entry {
+  color: #a24d62 !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(201, 97, 119, 0.16) !important;
+}
+
+.workbuddy-dream-skin .conversation-list-topbar button:hover,
+.workbuddy-dream-skin .growth-plan-entry:hover {
+  background: #fff !important;
+  border-color: rgba(201, 97, 119, 0.34) !important;
+}
+
+.workbuddy-dream-skin .conversation-section-label,
+.workbuddy-dream-skin .user-menu-trigger,
+.workbuddy-dream-skin .msg-center-bell-btn,
+.workbuddy-dream-skin .user-menu-trigger-miniprogram {
+  color: #a45366 !important;
+}
+
+.workbuddy-dream-skin .main-content {
+  background: radial-gradient(circle at 92% 8%, rgba(251, 211, 221, 0.48), transparent 28%), linear-gradient(135deg, #fffdfb 0%, #fff7f5 58%, #fff0f2 100%) !important;
+  color: var(--wb-ink) !important;
+  box-shadow: inset 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.workbuddy-dream-skin .main-content--chat {
+  background: radial-gradient(circle at 94% 3%, rgba(250, 214, 222, 0.55), transparent 29%), linear-gradient(135deg, #fffdfb 0%, #fff8f5 57%, #fff1f2 100%) !important;
+}
+
+.workbuddy-dream-skin .main-content button {
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.workbuddy-dream-skin .main-content button:hover {
+  border-color: rgba(202, 97, 119, 0.38) !important;
+}
+
+.workbuddy-dream-skin .main-content--welcome .chat-container--welcome {
+  overflow: auto !important;
+  background: radial-gradient(circle at 10% 88%, rgba(250, 211, 221, 0.32), transparent 28%) !important;
+}
+
+.workbuddy-dream-skin .main-content--welcome [class*="_cbChat_"] {
+  width: min(940px, calc(100% - 56px)) !important;
+  max-width: 940px !important;
+  min-height: 100% !important;
+  margin: 0 auto !important;
+  padding: 24px 0 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+
+#workbuddy-dream-hero {
+  order: 0;
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 246px;
+  width: 100%;
+  height: 246px;
+  overflow: hidden;
+  pointer-events:none;
+  border: 1px solid rgba(202, 97, 119, 0.34);
+  border-radius: 24px;
+  background-image: linear-gradient(90deg, rgba(255, 248, 246, 0.96) 0%, rgba(255, 244, 244, 0.9) 38%, rgba(255, 242, 244, 0.36) 63%, rgba(255, 239, 242, 0.04) 86%), var(--wb-dream-abstract-hero);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  box-shadow: 0 18px 38px rgba(136, 60, 79, 0.17), inset 0 0 0 3px rgba(255, 255, 255, 0.48);
+}
+
+#workbuddy-dream-hero::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(198, 87, 111, 0.2);
+  border-radius: 17px;
+  z-index: -1;
+}
+
+.workbuddy-dream-hero-copy {
+  position: absolute;
+  left: 38px;
+  top: 38px;
+  max-width: 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #7c3449;
+}
+
+.workbuddy-dream-hero-copy b {
+  font: 700 31px/1.18 Georgia, "Microsoft YaHei UI", serif;
+  letter-spacing: -0.7px;
+}
+
+.workbuddy-dream-hero-copy span {
+  font: 700 11px/18px "Microsoft YaHei UI", sans-serif;
+  letter-spacing: 0.35px;
+  color: #c3657c;
+}
+
+.workbuddy-dream-hero-copy small {
+  font: 500 13px/20px "Microsoft YaHei UI", sans-serif;
+  color: #965367;
+}
+
+.workbuddy-dream-hero-signature {
+  position: absolute;
+  left: 40px;
+  bottom: 29px;
+  color: #b15369;
+  font: italic 15px/1 Georgia, serif;
+  letter-spacing: 0.6px;
+}
+
+.workbuddy-dream-hero-sparkles {
+  position: absolute;
+  left: 45%;
+  top: 44px;
+  width: 128px;
+  height: 150px;
+  opacity: 0.75;
+  background: radial-gradient(circle at 22% 18%, #e68da2 0 3px, transparent 4px), radial-gradient(circle at 75% 42%, #d7718c 0 3px, transparent 4px), radial-gradient(circle at 43% 82%, #f1b4c0 0 4px, transparent 5px);
+}
+
+.workbuddy-dream-skin .wb-scene-tabs {
+  order: 1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 14px 0 12px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.workbuddy-dream-skin .wb-scene-tabs__pill {
+  height: 68px !important;
+  justify-content: flex-start !important;
+  padding: 0 17px !important;
+  border: 1px solid rgba(202, 97, 119, 0.2) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #914356 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 19px rgba(155, 68, 88, 0.08) !important;
+}
+
+.workbuddy-dream-skin .wb-scene-tabs__pill:hover {
+  background: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 22px rgba(155, 68, 88, 0.14) !important;
+}
+
+.workbuddy-dream-skin .wb-scene-tabs__pill--active {
+  background: linear-gradient(135deg, #c85772, #a73e59) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 12px 23px rgba(165, 57, 82, 0.22) !important;
+}
+
+.workbuddy-dream-skin .wb-home-composer,
+.workbuddy-dream-skin .workbuddy-dream-composer {
+  border: 1px solid rgba(202, 97, 119, 0.28) !important;
+  border-radius: 20px !important;
+  background: rgba(255, 253, 251, 0.88) !important;
+  box-shadow: var(--wb-shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.58) !important;
+}
+
+.workbuddy-dream-skin .wb-home-composer {
+  order: 2 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 13px !important;
+}
+
+.workbuddy-dream-skin .wb-home-composer__chips {
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 0 10px !important;
+  overflow: visible !important;
+}
+
+.workbuddy-dream-skin .wb-home-composer__chips .quick-actions-container,
+.workbuddy-dream-skin .wb-home-composer__chips .quick-actions {
+  display: block !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+.workbuddy-dream-skin .wb-home-composer__chips .quick-actions__list {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+.workbuddy-dream-skin .quick-actions--fade-right::after {
+  display: none !important;
+}
+
+.workbuddy-dream-skin .quick-actions__item {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  padding: 0 10px !important;
+  justify-content: center !important;
+  background: #fff9f7 !important;
+  border: 1px solid rgba(202, 97, 119, 0.19) !important;
+  border-radius: 11px !important;
+  color: #9e5265 !important;
+  font-size: 12px !important;
+}
+
+.workbuddy-dream-skin .quick-actions__item:hover {
+  background: #fff !important;
+  color: #a23f59 !important;
+}
+
+.workbuddy-dream-skin .wb-home-composer__input-slot {
+  height: auto !important;
+  min-height: 132px !important;
+  border: 1px solid rgba(202, 97, 119, 0.17) !important;
+  border-radius: 15px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.workbuddy-dream-skin .workbuddy-dream-editable {
+  color: #53303b !important;
+  caret-color: #c54f6d !important;
+}
+
+.workbuddy-dream-skin .workbuddy-dream-editable::before {
+  color: #b78c98 !important;
+}
+
+.workbuddy-dream-skin .workbuddy-dream-workspace,
+.workbuddy-dream-skin .view-selector-pill {
+  color: #a54e63 !important;
+}
+
+.workbuddy-dream-skin .workbuddy-dream-workspace:hover,
+.workbuddy-dream-skin .workbuddy-dream-composer [role="button"]:hover,
+.workbuddy-dream-skin .workbuddy-dream-composer button:hover {
+  background: #fff0f2 !important;
+  color: #a23956 !important;
+}
+
+.workbuddy-dream-skin .workbuddy-dream-composer [class*="_large_"][role="button"] {
+  background: linear-gradient(135deg, #cf5d79, #aa405c) !important;
+  color: #fff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 6px 14px rgba(165, 57, 82, 0.25) !important;
+}
+
+.workbuddy-dream-skin .workbuddy-dream-campaign {
+  display: none !important;
+}
+
+.workbuddy-dream-skin .main-content--chat [class*="_chatMessageContainer_"] {
+  background: transparent !important;
+}
+
+.workbuddy-dream-skin .main-content--chat [class*="_assistantMessageContent_"],
+.workbuddy-dream-skin .main-content--chat [class*="_assistantMessage_"] {
+  color: #52333d !important;
+}
+
+.workbuddy-dream-skin .main-content--chat [class*="_userMessageBubble_"] {
+  background: linear-gradient(135deg, #f6d6df, #efc1cf) !important;
+  color: #70374a !important;
+  border: 1px solid rgba(202, 97, 119, 0.2) !important;
+  box-shadow: 0 7px 14px rgba(151, 63, 83, 0.08) !important;
+}
+
+.workbuddy-dream-skin .main-content--chat [class*="_userMessageText_"] {
+  color: #70374a !important;
+}
+
+.workbuddy-dream-skin .main-content--chat [class*="_copyButton_"],
+.workbuddy-dream-skin .main-content--chat [class*="_ratingButton_"],
+.workbuddy-dream-skin .main-content--chat [class*="_actionButton_"],
+.workbuddy-dream-skin .main-content--chat [class*="_moreButton_"] {
+  color: #a45567 !important;
+}
+
+.workbuddy-dream-skin .sidebar-next,
+.workbuddy-dream-skin .detail-sidebar {
+  background: #fff8f7 !important;
+  border-left-color: var(--wb-line) !important;
+  color: #784552 !important;
+}
+
+#workbuddy-dream-chrome {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events:none;
+  overflow: hidden;
+}
+
+.workbuddy-dream-polaroid {
+  display: none;
+}
+
+.workbuddy-dream-home-mode .workbuddy-dream-polaroid {
+  display: block;
+  position: absolute;
+  right: 25px;
+  bottom: 29px;
+  width: 94px;
+  height: 124px;
+  padding: 7px 7px 22px;
+  background: #fffaf8 var(--wb-dream-abstract-polaroid) center 7px / calc(100% - 14px) auto no-repeat;
+  border: 1px solid rgba(202, 97, 119, 0.48);
+  box-shadow: 0 12px 25px rgba(116, 45, 65, 0.2);
+  transform: rotate(-5deg);
+  color: #a14c60;
+  font: 10px/13px "KaiTi", "Microsoft YaHei UI", sans-serif;
+  text-align: center;
+}
+
+.workbuddy-dream-polaroid span {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 3px;
+}
+
+@media (max-width: 900px) {
+  .workbuddy-dream-skin .wb-scene-tabs {
+    grid-template-columns: 1fr !important;
+  }
+
+  .workbuddy-dream-skin .wb-home-composer__chips .quick-actions__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .workbuddy-dream-hero-copy {
+    left: 24px;
+    top: 30px;
+    max-width: 58%;
+  }
+
+  .workbuddy-dream-hero-copy b {
+    font-size: 25px;
+  }
+
+  .workbuddy-dream-skin .main-content--welcome [class*="_cbChat_"] {
+    width: calc(100% - 28px) !important;
+  }
+
+  .workbuddy-dream-home-mode .workbuddy-dream-polaroid {
+    display: none;
+  }
+}
+
+@media (max-height: 720px) {
+  #workbuddy-dream-hero {
+    height: 190px;
+    flex-basis: 190px;
+  }
+
+  .workbuddy-dream-skin .wb-scene-tabs__pill {
+    height: 52px !important;
+  }
+
+  .workbuddy-dream-skin .main-content--welcome [class*="_cbChat_"] {
+    padding-top: 16px !important;
+  }
+}

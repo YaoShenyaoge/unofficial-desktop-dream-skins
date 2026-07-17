@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract rose postcard</title>
+  <desc id="desc">A self-contained abstract postcard with soft geometric paper-cut forms.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff9f5"/>
+      <stop offset="1" stop-color="#de8298"/>
+    </linearGradient>
+    <linearGradient id="shape" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a6415e"/>
+      <stop offset="1" stop-color="#e9a5b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="900" rx="42" fill="url(#bg)"/>
+  <circle cx="514" cy="255" r="203" fill="#fffdfb" fill-opacity="0.62"/>
+  <path d="M-55 704c112-160 250-188 414-84 128 81 259 65 416-51v355H-55Z" fill="url(#shape)"/>
+  <path d="M129 327c95-98 211-106 348-24 72 43 131 38 180-16" fill="none" stroke="#fff9f6" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="167" cy="216" r="56" fill="#d66e88" fill-opacity="0.7"/>
+  <circle cx="523" cy="529" r="81" fill="#f8d6de" fill-opacity="0.65"/>
+  <g fill="none" stroke="#fff9f7" stroke-opacity="0.62">
+    <circle cx="520" cy="258" r="124" stroke-width="3"/>
+    <circle cx="520" cy="258" r="91" stroke-width="2"/>
+  </g>
+</svg>
