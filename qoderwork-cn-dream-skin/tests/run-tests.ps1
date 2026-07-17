@@ -24,6 +24,22 @@ Get-ChildItem -LiteralPath (Join-Path $Root 'scripts') -Filter '*.ps1' -File | F
 }
 if ($parseFailures.Count) { throw ($parseFailures -join [Environment]::NewLine) }
 
+$launcher = Get-Content -LiteralPath (Join-Path $Root 'scripts\start-qoder-dream-skin.ps1') -Raw
+$quietNodeHelper = [regex]::Match($launcher, '(?s)function Invoke-QoderNodeQuietly\s*\{.*?(?=function Test-QoderDebug)')
+if (-not $quietNodeHelper.Success -or
+    $quietNodeHelper.Value -notmatch '\$ErrorActionPreference = ''Continue''' -or
+    $quietNodeHelper.Value -notmatch '\$previousErrorActionPreference') {
+  throw 'The launcher must locally tolerate expected non-zero CDP probe results under ErrorActionPreference=Stop.'
+}
+$debugProbe = [regex]::Match($launcher, '(?s)function Test-QoderDebug\b.*?(?=function Stop-TrackedInjector)')
+if (-not $debugProbe.Success -or $debugProbe.Value -notmatch 'Invoke-QoderNodeQuietly') {
+  throw 'CDP discovery must use the quiet expected-failure helper.'
+}
+$verificationLoop = [regex]::Match($launcher, '(?s)\$verified = \$false.*?(?=if \(-not \$verified\))')
+if (-not $verificationLoop.Success -or $verificationLoop.Value -notmatch 'Invoke-QoderNodeQuietly') {
+  throw 'CDP verification retries must use the quiet expected-failure helper.'
+}
+
 $node = (Get-Command node -ErrorAction Stop).Source
 & $node --check (Join-Path $Root 'scripts\injector.mjs')
 if ($LASTEXITCODE -ne 0) { throw 'injector.mjs failed node --check.' }
@@ -51,15 +67,15 @@ if ($injector -notmatch 'data:image/svg\+xml;base64') {
 }
 
 $payloadCheck = @'
-const fs = require("node:fs");
-const path = require("node:path");
+const fs = require('node:fs');
+const path = require('node:path');
 const root = process.argv[1];
-const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
-const toDataUrl = (name) => `data:image/svg+xml;base64,${Buffer.from(read(name), "utf8").toString("base64")}`;
-const payload = read("assets/renderer-inject.js")
-  .replace("__QODER_CSS_JSON__", JSON.stringify(read("assets/qoder-dream-skin.css")))
-  .replace("__QODER_HERO_ART_JSON__", JSON.stringify(toDataUrl("assets/abstract-hero.svg")))
-  .replace("__QODER_ACCENT_ART_JSON__", JSON.stringify(toDataUrl("assets/abstract-accent.svg")));
+const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
+const toDataUrl = (name) => `data:image/svg+xml;base64,${Buffer.from(read(name), 'utf8').toString('base64')}`;
+const payload = read('assets/renderer-inject.js')
+  .replace('__QODER_CSS_JSON__', JSON.stringify(read('assets/qoder-dream-skin.css')))
+  .replace('__QODER_HERO_ART_JSON__', JSON.stringify(toDataUrl('assets/abstract-hero.svg')))
+  .replace('__QODER_ACCENT_ART_JSON__', JSON.stringify(toDataUrl('assets/abstract-accent.svg')));
 if (/__QODER_(?:CSS|HERO_ART|ACCENT_ART)_JSON__/.test(payload)) process.exit(3);
 new Function(payload);
 '@

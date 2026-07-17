@@ -60,6 +60,10 @@ if ($installer -match 'E:\\workbuddy' -or $starter -match 'E:\\workbuddy') {
 if ($starter -notmatch '\[string\]\$WorkBuddyPath' -or $starter -notmatch 'WORKBUDDY_EXE') {
   throw 'Start script must support configurable WorkBuddy executable discovery.'
 }
+if ($starter -notmatch '(?s)function\s+Test-WorkBuddyDebug.*?try\s*\{.*?--discover.*?\}\s*catch\s*\{.*?return\s+\$false' -or
+    $starter -notmatch '(?s)function\s+Test-DreamSkinVerification.*?try\s*\{.*?--verify.*?\}\s*catch\s*\{.*?return\s+\$false') {
+  throw 'Expected-failure CDP probe commands must be caught and converted to boolean results.'
+}
 
 $node = (Get-Command node -ErrorAction Stop).Source
 & $node --check (Join-Path $Root 'scripts\injector.mjs')

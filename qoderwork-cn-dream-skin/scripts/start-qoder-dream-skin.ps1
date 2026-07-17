@@ -36,9 +36,31 @@ function Get-QoderExecutable {
   return $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 }
 
+function Invoke-QoderNodeQuietly {
+  param(
+    [Parameter(Mandatory = $true)][string]$NodePath,
+    [Parameter(Mandatory = $true)][string[]]$Arguments
+  )
+
+  # CDP discovery and verification intentionally return a non-zero exit code
+  # while Qoder is still starting. In Windows PowerShell, that stderr output
+  # becomes a NativeCommandError when the caller uses ErrorActionPreference=Stop,
+  # even when it is redirected. Keep that expected result local to the probe.
+  $previousErrorActionPreference = $ErrorActionPreference
+  try {
+    $ErrorActionPreference = 'Continue'
+    & $NodePath @Arguments *> $null
+    return [int]$LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $previousErrorActionPreference
+  }
+}
+
 function Test-QoderDebug([string]$NodePath, [string]$DataDirectory) {
-  & $NodePath $Injector --discover --data-dir $DataDirectory --timeout-ms 900 *> $null
-  return $LASTEXITCODE -eq 0
+  $exitCode = Invoke-QoderNodeQuietly -NodePath $NodePath -Arguments @(
+    $Injector, '--discover', '--data-dir', $DataDirectory, '--timeout-ms', '900'
+  )
+  return $exitCode -eq 0
 }
 
 function Stop-TrackedInjector([int]$ProcessId) {
@@ -125,8 +147,10 @@ $daemon = Start-Process -FilePath $node -ArgumentList $injectorArguments -Window
 $verified = $false
 for ($attempt = 0; $attempt -lt 45; $attempt++) {
   Start-Sleep -Milliseconds 650
-  & $node $Injector --verify --data-dir $DataDir --timeout-ms 2500 *> $null
-  if ($LASTEXITCODE -eq 0) { $verified = $true; break }
+  $verifyExitCode = Invoke-QoderNodeQuietly -NodePath $node -Arguments @(
+    $Injector, '--verify', '--data-dir', $DataDir, '--timeout-ms', '2500'
+  )
+  if ($verifyExitCode -eq 0) { $verified = $true; break }
 }
 if (-not $verified) { throw 'Dream Skin launched but verification failed. See the injector logs.' }
 

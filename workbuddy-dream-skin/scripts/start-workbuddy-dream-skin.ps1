@@ -51,8 +51,28 @@ function Get-WorkBuddyExecutable([string]$PreferredPath) {
 }
 
 function Test-WorkBuddyDebug([string]$NodePath) {
-  & $NodePath $Injector --discover --timeout-ms 1300 *> $null
-  return $LASTEXITCODE -eq 0
+  # A missing CDP endpoint is the normal pre-launch state. With
+  # $ErrorActionPreference = 'Stop', PowerShell can promote node's expected
+  # non-zero probe result to a terminating NativeCommandError, so keep that
+  # expected result inside this predicate.
+  try {
+    & $NodePath $Injector --discover --timeout-ms 1300 *> $null
+    return $LASTEXITCODE -eq 0
+  } catch {
+    return $false
+  }
+}
+
+function Test-DreamSkinVerification([string]$NodePath) {
+  # Verification can legitimately fail while the watcher finishes injecting.
+  # Treat only this retry probe as a boolean; the caller reports a real final
+  # failure after the bounded retry window.
+  try {
+    & $NodePath $Injector --verify --timeout-ms 3000 *> $null
+    return $LASTEXITCODE -eq 0
+  } catch {
+    return $false
+  }
 }
 
 function Stop-TrackedInjector([int]$ProcessId) {
@@ -128,8 +148,7 @@ $daemon = Start-Process -FilePath $node -ArgumentList $injectorArguments -Window
 $verified = $false
 for ($attempt = 0; $attempt -lt 45; $attempt++) {
   Start-Sleep -Milliseconds 650
-  & $node $Injector --verify --timeout-ms 3000 *> $null
-  if ($LASTEXITCODE -eq 0) { $verified = $true; break }
+  if (Test-DreamSkinVerification $node) { $verified = $true; break }
 }
 if (-not $verified) { throw 'Dream Skin launched but verification failed. See the injector logs.' }
 
